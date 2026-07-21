@@ -11,7 +11,7 @@ import java.sql.*;
 public class ConexionBD {
     static String url = "jdbc:mysql://localhost:3306/restaurante";
     static String user = "root";
-    static String pass = "Yariela1911.";
+    static String pass = ""; // Agregar contraseña
     
     public static Connection conectar(){
         Connection con = null;
