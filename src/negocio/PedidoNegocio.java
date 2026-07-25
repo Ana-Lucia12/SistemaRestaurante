@@ -4,6 +4,7 @@ package negocio;
 import datos.PedidoDAO;
 import excepciones.DatoInvalidoException;
 import modelo.Pedido;
+import java.util.List;
 
 public class PedidoNegocio {
     
@@ -68,7 +69,82 @@ public class PedidoNegocio {
                     "El total debe ser mayor que cero."
             );
         }
+    }   
     
+        //  metodo agregar
+        public void agregar(Pedido pedido) throws DatoInvalidoException {
+            
+            validar(pedido);
+            
+            Pedido pedidoExistente = dao.buscarPorCodigo(pedido.getCodigo());
+            
+            if (pedidoExistente != null) {
+                throw new DatoInvalidoException (
+                    "Ya existe un pedido con ese código."
+                );
+            }
+            
+            dao.agregar(pedido);
+        }
+    
+    // metodo listar
+    public List<Pedido> listar() {
+        return dao.listar();
+    }
+    
+    // metodo buscar
+    public Pedido buscar(String codigo) throws DatoInvalidoException {
+        
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new DatoInvalidoException (
+                    "Debe ingresar un código para buscar."
+            );
+        }
+        
+        Pedido pedido = dao.buscarPorCodigo(codigo);
+        
+        if (pedido == null) {
+            throw new DatoInvalidoException (
+                    "No se encontró un pedido con ese código."
+            );
+        }
+        return pedido;
+    }
+    
+    // Metodo actualizar
+    public void actualizar(Pedido pedido) throws DatoInvalidoException {
+        
+        validar(pedido);
+        
+        Pedido pedidoExistente = dao.buscarPorCodigo(pedido.getCodigo());
+        
+        if (pedidoExistente == null) {
+            throw new DatoInvalidoException(
+                    "No existe un pedido con ese código."
+            );
+        }
+        
+        dao.actualizar(pedido);
+    }
+    
+    // metodo eliminar
+    public void eliminar (String codigo) throws DatoInvalidoException {
+        
+        if (codigo == null || codigo.trim().isEmpty()) {
+            throw new DatoInvalidoException (
+                    "Debe ingresar un código para eliminar."
+            );
+        }
+        
+        Pedido pedidoExistente = dao.buscarPorCodigo(codigo);
+        
+        if (pedidoExistente == null) {
+            throw new DatoInvalidoException(
+                    "No existe un pedido con ese código."
+            );
+        }
+        
+        dao.eliminar(codigo);
     }
 }
 
